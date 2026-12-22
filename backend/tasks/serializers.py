@@ -59,6 +59,7 @@ class TaskSerializer(serializers.ModelSerializer):
         if shared_with_ids:
             shared_users = User.objects.filter(id__in=shared_with_ids)
             task.shared_with.set(shared_users)
+            task.save()  # atualiza is_shared
         
         return task
     
@@ -101,4 +102,4 @@ class TaskToggleSerializer(serializers.ModelSerializer):
         else:
             instance.status = 'completed'
         
-        return super().update(instance, validated_data) 
+        return super().update(instance, validated_data)

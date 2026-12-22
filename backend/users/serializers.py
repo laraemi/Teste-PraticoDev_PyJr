@@ -26,7 +26,7 @@ class UserCreateSerializer(serializers.ModelSerializer):
     
     def validate(self, attrs):
         if attrs['password'] != attrs['password_confirm']:
-            raise serializers.ValidationError("As senhas não coincidem.")
+            raise serializers.ValidationError({"password": "As senhas não coincidem."})
         return attrs
     
     def create(self, validated_data):
@@ -52,4 +52,4 @@ class UserUpdateSerializer(serializers.ModelSerializer):
         user = self.context['request'].user
         if User.objects.exclude(pk=user.pk).filter(username=value).exists():
             raise serializers.ValidationError("Este nome de usuário já está em uso.")
-        return value 
+        return value
