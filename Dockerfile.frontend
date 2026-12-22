@@ -1,25 +1,15 @@
 FROM node:18-alpine
 
-# Set work directory
 WORKDIR /app
 
-# Copy package files
+# Instala as dependências
 COPY frontend/package*.json ./
+RUN npm install
 
-# Install dependencies
-RUN npm ci --only=production
-
-# Copy project files
+# Copia o código
 COPY frontend/ .
 
-# Build the application
-RUN npm run build
-
-# Install serve to run the application
-RUN npm install -g serve
-
-# Expose port
 EXPOSE 5173
 
-# Run the application
-CMD ["serve", "-s", "dist", "-l", "5173"] 
+# Servidor de desenvolvimento, usado pelo docker-compose
+CMD ["npm", "run", "dev"]
