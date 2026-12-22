@@ -1,4 +1,4 @@
-# Teste-PraticoDev_PyJr
+# Gerenciador de Tarefas (Django + React)
 
 Uma aplicação web completa de gerenciamento de tarefas desenvolvida com React (frontend) e Django REST Framework (backend).
 
@@ -23,7 +23,7 @@ Uma aplicação web completa de gerenciamento de tarefas desenvolvida com React 
 
 ### Backend (Django REST Framework)
 - **Framework**: Django 4.2 + Django REST Framework
-- **Banco de dados**: SQLite (desenvolvimento) / PostgreSQL (produção)
+- **Banco de dados**: SQLite
 - **Autenticação**: JWT (JSON Web Tokens)
 - **Estrutura**:
   ```
@@ -41,7 +41,7 @@ Uma aplicação web completa de gerenciamento de tarefas desenvolvida com React 
 - **Gerenciamento de estado**: Context API + useReducer
 - **Roteamento**: React Router
 - **HTTP Client**: Axios
-- **UI**: CSS Modules + Tailwind CSS
+- **UI**: Tailwind CSS
 - **Estrutura**:
   ```
   frontend/
@@ -49,10 +49,7 @@ Uma aplicação web completa de gerenciamento de tarefas desenvolvida com React 
   │   ├── components/        # Componentes reutilizáveis
   │   ├── pages/            # Páginas da aplicação
   │   ├── contexts/         # Contextos React
-  │   ├── services/         # Serviços de API
-  │   ├── hooks/            # Custom hooks
-  │   └── utils/            # Utilitários
-  ├── public/               # Arquivos estáticos
+  │   └── services/         # Serviços de API
   └── package.json          # Dependências Node.js
   ```
 
@@ -63,7 +60,7 @@ Uma aplicação web completa de gerenciamento de tarefas desenvolvida com React 
 - Django 4.2
 - Django REST Framework 3.14
 - Django CORS Headers
-- PyJWT
+- Simple JWT
 - pytest (testes)
 
 ### Frontend
@@ -170,7 +167,6 @@ todo-app/
 │   └── manage.py          # Script de gerenciamento Django
 ├── frontend/               # Frontend React
 │   ├── src/               # Código fonte
-│   ├── public/            # Arquivos públicos
 │   └── package.json       # Dependências Node.js
 ├── docker-compose.yml     # Configuração Docker
 ├── Dockerfile.backend     # Dockerfile do backend
@@ -205,7 +201,14 @@ todo-app/
 
 ### Variáveis de Ambiente
 
-Crie um arquivo `.env` no diretório `backend/`:
+Todas são opcionais em desenvolvimento. Para mudar os valores padrão, crie um arquivo `.env` no diretório `backend/`:
+
+```env
+SECRET_KEY=troque-por-uma-chave-segura
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+```
 
 ## 📝 API Endpoints
 
