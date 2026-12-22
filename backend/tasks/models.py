@@ -58,7 +58,8 @@ class Task(models.Model):
             self.completed_at = None
         
         # Atualizar is_shared baseado em shared_with
-        self.is_shared = self.shared_with.exists()
+        # (só dá para consultar a relação depois que a tarefa tem id)
+        self.is_shared = self.pk is not None and self.shared_with.exists()
         
         super().save(*args, **kwargs)
     
@@ -68,4 +69,4 @@ class Task(models.Model):
         if self.due_date and not self.is_completed:
             from django.utils import timezone
             return timezone.now() > self.due_date
-        return False 
+        return False
