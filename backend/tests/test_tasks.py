@@ -8,6 +8,8 @@ from categories.models import Category
 
 User = get_user_model()
 
+pytestmark = pytest.mark.django_db
+
 
 @pytest.fixture
 def api_client():
@@ -189,4 +191,4 @@ class TestTaskSharing:
         
         assert response.status_code == status.HTTP_200_OK
         assert len(response.data['results']) == 1
-        assert response.data['results'][0]['title'] == task.title 
+        assert response.data['results'][0]['title'] == task.title
