@@ -6,6 +6,8 @@ from django.contrib.auth import get_user_model
 
 User = get_user_model()
 
+pytestmark = pytest.mark.django_db
+
 
 @pytest.fixture
 def api_client():
@@ -114,4 +116,4 @@ class TestUserProfile:
         assert response.status_code == status.HTTP_200_OK
         user.refresh_from_db()
         assert user.first_name == 'Updated'
-        assert user.last_name == 'Name' 
+        assert user.last_name == 'Name'
